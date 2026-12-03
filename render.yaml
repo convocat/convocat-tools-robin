@@ -1,0 +1,36 @@
+# Render Blueprint for Robin. Create it from your own fork: Render → New + → Blueprint → your fork.
+# Render asks for every value marked `sync: false` when you create the service.
+services:
+  - type: web
+    name: robin
+    runtime: python
+    plan: free            # sleeps after 15 minutes without visitors; switch to "starter" to keep it awake
+    region: frankfurt     # Render's EU region
+    buildCommand: pip install -r requirements.txt && python -c "import lookup; lookup.LocalEmbedder.load()"   # also downloads the embeddings model, so a cold start doesn't
+    startCommand: python app.py
+    autoDeployTrigger: commit   # every push to your fork's main branch goes live by itself
+    envVars:
+      - key: PYTHON_VERSION   # Langfuse needs Python 3.11 or newer
+        value: 3.13.5
+      - key: ANTHROPIC_API_KEY   # Robin's answers and the guardrails
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_BASE_URL
+        value: https://cloud.langfuse.com
+      - key: COURSE_PASSCODE
+        sync: false
+      - key: ROBIN_MODEL
+        value: claude-sonnet-5-5
+      - key: COMPARE_MODEL
+        value: claude-haiku-5-5
+      - key: GUARDRAIL_MODEL
+        value: claude-haiku-5-5
+      - key: GUARDRAIL_EFFORT
+        value: low
+      - key: MAX_MESSAGES_PER_CHAT
+        value: "40"
+      - key: LANGFUSE_TRACING_ENVIRONMENT
+        value: course

@@ -1,0 +1,41 @@
+# The ingestion pipeline: puts the source documents into Robin's content database
+# (ingestion/ingest_source_docs.py). Run it after every change to a document in source-docs/:
+# Actions > "Ingest the source documents" > Run workflow.
+# This workflow is the Postgres path, for the instructor-hosted Robin. On the file store
+# (no DATABASE_URL) the ingestion runs locally and data/chunks.json is committed instead.
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, DATABASE_URL
+# The embeddings model runs on the GitHub runner itself, so no embeddings key is needed.
+# DATABASE_URL is the database's External Database URL from the Render dashboard.
+# Optionally the variable LANGFUSE_BASE_URL (default: the EU region, https://cloud.langfuse.com).
+name: Ingest the source documents
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL || 'https://cloud.langfuse.com' }}
+      LANGFUSE_TRACING_ENVIRONMENT: ingestion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the secrets are there
+        run: |
+          for name in LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY DATABASE_URL; do
+            if [ -z "${!name}" ]; then echo "::error::The repository secret $name is missing."; exit 1; fi
+          done
+      - run: pip install -r requirements.txt
+      - name: Ingest the source documents
+        run: python ingestion/ingest_source_docs.py

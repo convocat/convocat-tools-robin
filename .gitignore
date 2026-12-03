@@ -1,0 +1,16 @@
+.env
+.venv/
+.models/
+__pycache__/
+.pytest_cache/
+.gradio/
+node_modules/
+instructor/widget/dist/
+instructor/widget/dist-mock/
+.vercel/
+trace-annotations/
+.trace-dashboard.yml
+*.log
+instructor/dashboard-kit/dashboard-data.json
+instructor/dashboard-kit/guardrails-data.json
+instructor/dashboard-kit/thread-view/dist/
