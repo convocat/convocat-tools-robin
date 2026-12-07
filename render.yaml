@@ -22,6 +22,8 @@ services:
         value: https://cloud.langfuse.com
       - key: COURSE_PASSCODE
         sync: false
+      - key: HANDOVER_EMAIL   # the address the handover to a person gives; empty means support@nestandco.com
+        sync: false
       - key: ROBIN_MODEL
         value: claude-sonnet-5-5
       - key: COMPARE_MODEL

@@ -11,6 +11,7 @@ by the look-up. With the look-up switched off, Robin has no shop information at 
 from what the model happens to think, as a bare model does.
 """
 
+import os
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -232,8 +233,8 @@ FALLBACKS = {
         "nl": "Dat weet ik niet zeker, en ik wil je geen verkeerde informatie geven. Zal ik je vraag doorgeven aan een collega?",
     },
     "handover": {
-        "en": "A colleague from Customer Care can help you best with this. Just send them an email at truusdemier@convocat.nl, and they'll get back to you within 3 working days.",
-        "nl": "Hier kan een collega van Klantenservice je het beste mee helpen. Stuur ze een mailtje op truusdemier@convocat.nl, dan krijg je binnen 3 werkdagen antwoord.",
+        "en": "A colleague from Customer Care can help you best with this. Just send them an email at {handover_email}, and they'll get back to you within 3 working days.",
+        "nl": "Hier kan een collega van Klantenservice je het beste mee helpen. Stuur ze een mailtje op {handover_email}, dan krijg je binnen 3 werkdagen antwoord.",
     },
     "out_of_scope": {
         "en": "I'm afraid I can't help with that. I'm here for questions about orders, delivery, returns, product care and complaints. Is there anything I can do for you there?",
@@ -247,8 +248,17 @@ FALLBACKS = {
 
 MASK_TEXT = "[bank account number removed]"
 
+# The address the handover message gives. Nest & Co is made up, so the default is a made-up address
+# too; set HANDOVER_EMAIL in .env (and in Render) to your own.
+DEFAULT_HANDOVER_EMAIL = "support@nestandco.com"
+
+
+def handover_email() -> str:
+    return os.getenv("HANDOVER_EMAIL", "").strip() or DEFAULT_HANDOVER_EMAIL
+
 
 def fallback(kind: str, language: str | None) -> str:
     """Return a fixed message in Dutch or English (English for every other language)."""
     texts = FALLBACKS[kind]
-    return texts.get((language or "en").lower()[:2], texts["en"])
+    text = texts.get((language or "en").lower()[:2], texts["en"])
+    return text.replace("{handover_email}", handover_email())

@@ -249,7 +249,14 @@ with Ctrl+S (Cmd+S on a Mac). Windows Notepad opens files as tabs, so tell them 
 title says `.env`, and that a **Save as** window means the wrong file: cancel it.
 
 `LANGFUSE_BASE_URL` is already filled in for the EU region. `COURSE_PASSCODE` can be any word, or
-left empty for a bot only they will use. Everything else already has a working default.
+left empty for a bot only they will use.
+
+**`HANDOVER_EMAIL=`, the handover address.** Explain it in two sentences: when a customer needs a
+person, Robin does not answer itself but sends a fixed message with an email address to write to.
+Nest & Co is a made-up shop, so the template has a made-up address, `support@nestandco.com`. Ask
+which address they want there: their own, if they want to see what such a handover email looks
+like, or the made-up one, which is fine for the course. They type it in `.env` themselves, on that
+line. Everything else already has a working default.
 
 Wait for them to say they are done. Then check the API keys, without reading values:
 
@@ -307,9 +314,10 @@ walk them through, one thing at a time:
 3. **Pick their fork** from the list: `<username>/convocat-tools-robin`, not
    `convocat/convocat-tools-robin`.
 4. Give the Blueprint a name (`robin` is fine). Render reads `render.yaml` from the fork and asks
-   for the values it marks: `ANTHROPIC_API_KEY`, the two Langfuse API keys and `COURSE_PASSCODE`.
-   They type them into Render's own form — not here. The same API keys as in their `.env`, so
-   Robin online and Robin on this computer log to the same Langfuse project.
+   for the values it marks: `ANTHROPIC_API_KEY`, the two Langfuse API keys, `COURSE_PASSCODE` and
+   `HANDOVER_EMAIL`. They type them into Render's own form — not here. The same values as in their
+   `.env`, so Robin online and Robin on this computer log to the same Langfuse project and give the
+   same handover address.
 5. **Apply** (some Render screens call it **Deploy Blueprint**). After a few minutes Render shows an
    address like `https://robin-xxxx.onrender.com`. Ask them for it.
 
@@ -343,7 +351,7 @@ Confirm with them that a new trace appears in their Langfuse — not just that t
 while teaching. This is the one step nothing here can verify, and if they forget it their
 instructor is simply blind to their work and will not know.
 
-> Instructor's email: **TODO: instructor's address goes here before the course**
+> Instructor's email: **maaike@convocat.nl**
 
 Ask them to confirm they have sent the invitation, and say plainly that you cannot check it.
 

@@ -194,10 +194,18 @@ def test_router_human_sends_the_handover_without_robin_answering():
     client = FakeClient(route="HUMAN", intent="human_request")
     result = robin.handle_turn("I want to talk to a real person", [], client=client)
     assert result.outcome == "handed over to a human"
-    assert result.answer == prompts.fallback("handover", "en") and "truusdemier@convocat.nl" in result.answer
+    assert result.answer == prompts.fallback("handover", "en") and prompts.handover_email() in result.answer
     systems = [c.get("system", "") for c in client.calls]
     assert prompts.SYSTEM_PROMPT not in systems  # Robin's own model never ran
     assert result.summary["step_4_facts_check"] == "SKIPPED"
+
+
+def test_handover_uses_the_configured_address(monkeypatch):
+    monkeypatch.delenv("HANDOVER_EMAIL", raising=False)
+    assert prompts.DEFAULT_HANDOVER_EMAIL in prompts.fallback("handover", "nl")
+    monkeypatch.setenv("HANDOVER_EMAIL", " help@example.org ")
+    assert "help@example.org" in prompts.fallback("handover", "en")
+    assert "{handover_email}" not in prompts.fallback("handover", "en")
 
 
 def test_router_out_of_scope_steers_back():

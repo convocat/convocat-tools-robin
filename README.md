@@ -324,6 +324,10 @@ New to the code? [`REPO_GUIDE.md`](REPO_GUIDE.md) is a fuller map of the repo, w
 | `instructor/` | Everything a student never needs: the widget source and the offline tests |
 | `instructor/tests/bank_account_cases.csv` | The bank account test set: 17 messages that must be masked, must stay, or are known gaps. Paste them into Robin, or run them with `python -m pytest instructor/tests/test_bank_accounts.py` |
 
+## Contact
+
+Questions about Robin: academy@convocat.nl.
+
 ## Licence
 
 Robin's code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE): free to use, change and share for learning, research and other noncommercial purposes. The content (the Nest & Co documents in `source-docs/`, the prompt texts, the documentation and the images) is licensed under [CC BY-NC 4.0](LICENSE-CONTENT).

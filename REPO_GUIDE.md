@@ -72,6 +72,7 @@ the code they act on.
 | Robin's system prompt, the router, a guardrail prompt | **Langfuse** → Prompt Management → `robin/…` | Save a new version with the label `production`. Robin picks it up within about a minute. No code change. |
 | My own test version of the system prompt | Langfuse, saved with your own label (for example `leela`) | Type the label in the course panel under **Prompt label** |
 | The fixed fallback messages ("I'm not sure about that…", the handover to Customer Care) | `prompts.py` → `FALLBACKS` | Code change, then redeploy |
+| The email address in the handover to Customer Care | Environment variable `HANDOVER_EMAIL`, in `.env` and in Render's settings | Change it in Render's settings, then redeploy |
 | The documents Robin looks things up in | `source-docs/*.md` in this repo | Re-run the ingestion. On the file store, commit the new `data/chunks.json` |
 | The help-centre pages (`/help`) | `source-docs/handbook.md`, `source-docs/product-guide.md`, `source-docs/faq.md` | Code change, then redeploy |
 | Which models are used | Environment variables `ROBIN_MODEL`, `COMPARE_MODEL`, `GUARDRAIL_MODEL` (see section 5) | Change them in Render's settings, then redeploy |
