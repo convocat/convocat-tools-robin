@@ -1,8 +1,11 @@
-# Creates Robin's LLM-as-a-Judge evaluators in Langfuse, from the prompts in EVALUATORS.md
-# (create_evaluators.py). Evaluators and the rule that already exist are left alone.
+# Creates your LLM-as-a-Judge evaluators in Langfuse, from the prompts you filled in in
+# EVALUATORS.md (create_evaluators.py). Empty slots are skipped; evaluators that already exist are
+# left alone; the rule starts switched off.
 # Start it under Actions > "Set up Langfuse evaluators" > Run workflow.
 # Needs the repository secrets LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY. Running
 # `python create_evaluators.py` on your own computer does the same, with the keys from .env.
+# It does nothing in convocat/convocat-tools-robin itself, whose Langfuse gets its evaluators
+# another way; in your own fork it runs as normal.
 name: Set up Langfuse evaluators
 
 on:
@@ -18,6 +21,7 @@ permissions:
 
 jobs:
   evaluators:
+    if: github.repository != 'convocat/convocat-tools-robin'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

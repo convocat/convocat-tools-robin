@@ -382,8 +382,8 @@ def handle_turn(
 
             result.summary["guardrails_switched_off"] = ", ".join(switched_off) or "none"
             result.summary["look_up"] = f"on, max {max_results} sections" if look_up else "off"
-            # The text Robin was given to answer from. The judge "eval: only facts from the sources"
-            # reads it from here (see create_evaluators.py), so it checks against exactly this.
+            # The text Robin was given to answer from. An eval reads it from here as {{sources}}
+            # (see create_evaluators.py), so it checks against exactly this.
             result.summary["sources_given"] = (
                 "(none: the turn ended before the look-up)" if look_up
                 else "(none: the look-up is off, so Robin was given no information about the shop)")

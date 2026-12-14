@@ -252,7 +252,7 @@ def test_blocked_injection_skips_the_look_up():
     assert result.outcome == "blocked by input guardrail" and client.embedding_calls == []
 
 
-def test_the_sections_robin_got_are_on_the_turn_for_the_facts_judge():
+def test_the_sections_robin_got_are_on_the_turn_for_the_evals():
     client = FakeClient()
     result = robin.handle_turn("Belgium returns?", [], client=client, embed_client=client, look_up=True, max_results=1)
     assert result.summary["sources_given"] in robin_call(client)["system"]

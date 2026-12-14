@@ -10,7 +10,7 @@ Robin is the customer service assistant of Nest & Co, an invented online homewar
 - **The LLM call:** Claude Sonnet 5.5, with a switch to Claude Haiku 5.5 for comparison, and an effort setting.
 - **Output guardrail:** a small model checks that every fact is in Robin's sources. If not, Robin tries once more, and otherwise gives a fixed, honest answer.
 - **Observability:** every message becomes a readable trace in Langfuse.
-- **Evals:** the LLM-as-a-Judge prompts in `EVALUATORS.md`, created in your Langfuse with `python create_evaluators.py`.
+- **Evals:** a starting point for your own LLM-as-a-Judge evals in `EVALUATORS.md`: one worked example and empty slots to fill in, created in your Langfuse with `python create_evaluators.py`.
 
 Robin runs on **Render**, built from your own fork of this repository.
 
@@ -320,7 +320,7 @@ New to the code? [`REPO_GUIDE.md`](REPO_GUIDE.md) is a fuller map of the repo, w
 | `requirements.txt` | Python packages |
 | `.env.example` | Template for your keys when running locally |
 | `check_install.py` | Checks an install end to end: the services, the corpus, and one real message whose trace is read back out of Langfuse |
-| `EVALUATORS.md`, `create_evaluators.py` | The LLM-as-a-Judge evals, and the command that creates them in your Langfuse |
+| `EVALUATORS.md`, `create_evaluators.py` | Your LLM-as-a-Judge evals (one worked example, empty slots for your own), and the command that creates the finished ones in your Langfuse |
 | `instructor/` | Everything a student never needs: the widget source and the offline tests |
 | `instructor/tests/bank_account_cases.csv` | The bank account test set: 17 messages that must be masked, must stay, or are known gaps. Paste them into Robin, or run them with `python -m pytest instructor/tests/test_bank_accounts.py` |
 
