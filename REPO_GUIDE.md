@@ -17,13 +17,13 @@ Robin is the customer service bot of Nest & Co, an invented homeware shop, built
 | **The bot** | Runs one chat turn: guardrails, LLM call, facts check, trace | Python |
 | **The widget** | The demo shop page, the chat bubble and the course settings panel | JavaScript (React) |
 | **Look-up (RAG)** | Ingestion of the handbook, and retrieval during a turn | Python |
-| **Evals** | LLM-as-a-judge prompts, and a command that creates them in Langfuse | Python + text |
+| **Evals** | A scaffold for your own LLM-as-a-judge prompts, and a command that creates them in Langfuse | Python + text |
 
 ### Student side and instructor side
 
 Robin is one repo serving two readers. Everything a student needs to deploy and run Robin sits at
 the top level. Everything only the instructor needs — the widget source and the
-offline tests — sits in `instructor/`. The judge prompts are student material, so they sit at the top. A student can ignore
+offline tests — sits in `instructor/`. The eval scaffold is student material, so it sits at the top. A student can ignore
 that folder completely; nothing at the top level imports from it.
 
 The split is organisational, not technical: the tests import `robin`, `lookup` and `prompts`, and
@@ -77,7 +77,7 @@ the code they act on.
 | The help-centre pages (`/help`) | `source-docs/handbook.md`, `source-docs/product-guide.md`, `source-docs/faq.md` | Code change, then redeploy |
 | Which models are used | Environment variables `ROBIN_MODEL`, `COMPARE_MODEL`, `GUARDRAIL_MODEL` (see section 5) | Change them in Render's settings, then redeploy |
 | Look and feel of the chat widget or course panel | `instructor/widget/src/` | Run `npm run build` in `instructor/widget/`, then commit and redeploy |
-| The judge prompts | `EVALUATORS.md`, or directly in Langfuse → Evaluators | `python create_evaluators.py` (or the GitHub Action **Set up Langfuse evaluators**) creates any that don't exist yet |
+| Your eval prompts | `EVALUATORS.md`, or directly in Langfuse → Evaluators | `python create_evaluators.py` (or the GitHub Action **Set up Langfuse evaluators**) creates the filled-in ones that don't exist yet |
 | The order or logic of the steps in a turn | `robin.py` | Code change, then run the tests and redeploy |
 
 **Important:** `prompts.py` holds only the *starting* versions of the prompts. Robin copies them into
@@ -140,11 +140,11 @@ Guardrails and the router always use the `production` label. Only the system pro
 
 | File | What it does |
 |---|---|
-| `EVALUATORS.md` | The LLM-as-a-judge prompts from the course, and how to set them up |
-| `create_evaluators.py` | Creates all of them in your Langfuse project, plus a rule (switched off) that runs them on your chat turns. Needs an Anthropic LLM connection in Langfuse first |
+| `EVALUATORS.md` | A scaffold for your own LLM-as-a-judge evals: one worked example (`eval: short answer`), empty slots to fill in, and how to set them up |
+| `create_evaluators.py` | Creates the filled-in evals in your Langfuse project, plus a rule (switched off) that runs them on your chat turns. Empty slots are skipped. Needs an Anthropic LLM connection in Langfuse first |
 
-The facts judge checks Robin's answer against the document sections Robin was given for that turn,
-which `robin.py` writes into the turn's metadata as `sources_given`.
+An eval can check Robin's answer against the document sections Robin was given for that turn, as
+`{{sources}}`: `robin.py` writes them into the turn's metadata as `sources_given`.
 
 ### Settings, deploy and housekeeping
 
@@ -180,7 +180,7 @@ Each one runs on GitHub's computers when you press **Actions → (name) → Run 
 | Action | Does |
 |---|---|
 | **Ingest the source documents** | Re-ingests `source-docs/` into the Postgres store. For the instructor-hosted Robin; on the file store the ingestion runs locally. |
-| **Set up Langfuse evaluators** | Creates the judges from `EVALUATORS.md` (skips any that already exist). Same as `python create_evaluators.py` |
+| **Set up Langfuse evaluators** | Creates your filled-in evals from `EVALUATORS.md` (skips empty slots and any that already exist). Same as `python create_evaluators.py`. Runs in your fork only |
 
 ---
 
@@ -218,7 +218,7 @@ Type these in a terminal opened in the repo folder, or simply ask Claude Code to
 | `python app.py` | Starts Robin locally by hand |
 | `python -m pytest instructor/tests` | Runs all automatic tests (free: uses a fake model) |
 | `npm install` then `npm run build` (inside `instructor/widget/`) | Rebuilds the widget into `public/index.html` |
-| `python create_evaluators.py` | Creates the LLM judges and their rule in your Langfuse (add an Anthropic LLM connection there first) |
+| `python create_evaluators.py` | Creates your filled-in LLM judges and their rule in your Langfuse (add an Anthropic LLM connection there first) |
 | `git status` | Shows which files you've changed but not yet saved to history |
 
 ---
