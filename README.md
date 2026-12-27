@@ -108,7 +108,7 @@ What changes:
 - Each trace gets one of the tags `guardrails: all on`, `guardrails: some off` or `guardrails: all off`, so you can filter on them.
 - With bank account numbers off, a bank account number goes to the model and Langfuse exactly as typed. Use made-up numbers only.
 
-**On a first visit, all three guardrails are off** (while routing and the look-up are on). Switch them on in the course panel. The browser remembers each person's switches after that. (The API itself treats any guardrail the browser doesn't mention as on.)
+**On a first visit, everything is off:** the three guardrails, routing and the look-up. Robin then runs on its system prompt alone. Switch them on in the course panel. The browser remembers each person's switches after that. (The API itself treats any guardrail the browser doesn't mention as on.)
 
 ### Your own version of the system prompt (prompt labels)
 
@@ -121,7 +121,7 @@ Your chats now use your version; everyone else still gets `production`. If your 
 
 ### Routing
 
-Under **Routing** in the course panel, **Decide first** is on by default. A small model (prompt `robin/router`) reads each message, with the conversation so far, right after the input guardrails, and picks one route:
+Under **Routing** in the course panel, **Decide first** is off by default. Switched on, a small model (prompt `robin/router`) reads each message, with the conversation so far, right after the input guardrails, and picks one route:
 
 | Route | When | What Robin does |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ It also picks an **intent** (`order_status`, `delivery`, `returns`, `product_car
 
 ### Look-up (RAG)
 
-Under **Look-up (RAG)** in the course panel, **Look things up in the source documents** is on by default. Robin searches Nest & Co's documents in a **content database** and answers from the chunks it finds. **Max results** sets how many chunks Robin gets for each question: 1, 3 or 5.
+Under **Look-up (RAG)** in the course panel, **Look things up in the source documents** is off by default. Switched on, Robin searches Nest & Co's documents in a **content database** and answers from the chunks it finds. **Max results** sets how many chunks Robin gets for each question: 1, 3 or 5.
 
 Switched off, Robin has **no shop information at all**: no policy, no documents. With the guardrails off too, it answers from what the model happens to think, and makes things up. With the facts check on, there is nothing to check an answer against, so any fact about the shop is blocked and Robin gives the fixed "I'm not sure" answer.
 

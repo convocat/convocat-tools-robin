@@ -254,5 +254,5 @@ Type these in a terminal opened in the repo folder, or simply ask Claude Code to
 - **Source documents:** changing one in `source-docs/` does nothing until you re-run the ingestion - and on the file store, until you commit the new `data/chunks.json`.
 - **Widget:** changing `instructor/widget/src/` does nothing until you run `npm run build`. Never edit `public/index.html` directly.
 - **Render** deploys from your own fork and redeploys by itself on every push to its `main` (`autoDeployTrigger: commit`). Changes on your computer reach Render only once they are committed and pushed.
-- **On a first visit all guardrails are off,** while routing and the look-up are on. You switch them on in the course panel.
+- **On a first visit everything is off:** the guardrails, routing and the look-up. You switch them on in the course panel.
 - **Secrets:** `.env` must never go to GitHub. `.gitignore` already keeps them out.

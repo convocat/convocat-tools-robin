@@ -117,7 +117,7 @@ You have no information about Nest & Co's policies. Write a new answer without t
 
 
 # ---------------------------------------------------------------------------
-# Look-up (RAG): Robin finds the answer in the source documents. On by default in the course panel;
+# Look-up (RAG): Robin finds the answer in the source documents. Off by default in the course panel;
 # switched off, Robin has no shop information (see the prompts above).
 # ---------------------------------------------------------------------------
 

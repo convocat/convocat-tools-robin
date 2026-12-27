@@ -216,8 +216,8 @@ export default function App() {
     model: load("model", "Claude Sonnet 5.5"),
     effort: load("effort", "medium"),
     guardrails: loadGuardrails(),
-    lookUp: load("lookUp", "true") === "true", // on by default: off means Robin knows nothing about the shop
-    routing: load("routing", "true") === "true", // on by default
+    lookUp: load("lookUp", "false") === "true", // off by default: off means Robin knows nothing about the shop
+    routing: load("routing", "false") === "true", // off by default
     maxResults: load("maxResults", "3"),
     promptLabel: load("promptLabel", ""),
   }));
